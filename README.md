@@ -67,4 +67,4 @@ npm run build     # production build → dist/
 
 ## Deploy
 
-Push to `main`. GitHub Actions builds and deploys automatically.
+Push to `main`. GitHub Actions builds and deploys automatically. Replace `public/cv.pdf` to update the CV.

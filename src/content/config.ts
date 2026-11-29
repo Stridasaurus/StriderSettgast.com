@@ -17,7 +17,12 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    link: z.string().url().optional(),
+    status: z.enum(['completed', 'ongoing']).default('completed'),
+    anchor: z.string().optional(),
+    links: z.array(z.object({
+      label: z.string(),
+      href: z.string().url(),
+    })).optional(),
     tags: z.array(z.string()).optional(),
   }),
 });

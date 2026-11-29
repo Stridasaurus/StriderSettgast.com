@@ -1,7 +1,13 @@
 ---
 title: "Leaky Integrate-and-Fire Neuron Simulator"
 description: "A Python simulator of the leaky integrate-and-fire neuron model, treating the cell membrane as an RC circuit and integrating its potential numerically while detecting spikes. Every neuron parameter can be supplied as an arbitrary function of time."
-link: "https://stridasaurus.github.io/LIF-project/"
+status: completed
+anchor: lif-neuron-simulator
+links:
+  - label: Live demo
+    href: "https://stridasaurus.github.io/LIF-project/"
+  - label: Repository
+    href: "https://github.com/Stridasaurus/LIF-project"
 tags: ["Computational neuroscience", "Python", "Numerical methods"]
 ---
 
