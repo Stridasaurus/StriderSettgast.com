@@ -28,8 +28,8 @@ function formatDate(date: Date): string {
         <li class="post-item">
           <a href={withBase(`/blog/${post.slug}`)}>
             <div class="post-meta">
-              <time datetime={post.data.date.toISOString()}>
-                {formatDate(post.data.date)}
+              <time datetime={post.data.dateLabel ? post.data.date.toISOString().slice(0, 7) : post.data.date.toISOString()}>
+                {post.data.dateLabel ?? formatDate(post.data.date)}
               </time>
               {post.data.tags && post.data.tags.length > 0 && (
                 <ul class="tags" aria-label="Tags">
