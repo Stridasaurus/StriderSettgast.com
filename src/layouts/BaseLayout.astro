@@ -1,5 +1,6 @@
 ---
 import Nav from '../components/Nav.astro';
+import { withBase } from '../utils/url';
 import '../styles/global.css';
 
 interface Props {
@@ -30,6 +31,7 @@ const {
     <footer>
       <div class="footer-inner">
         <a href="mailto:stridersettgast@gmail.com">stridersettgast@gmail.com</a>
+        <a href={withBase('/cv.pdf')}>CV (PDF)</a>
         <a href="https://github.com/Stridasaurus" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/strider-settgast-70274539b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
@@ -49,7 +51,8 @@ const {
     margin: 0 auto;
     padding: 0 2rem;
     display: flex;
-    gap: 2rem;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
     font-size: 0.875rem;
     color: var(--text-muted);
   }
