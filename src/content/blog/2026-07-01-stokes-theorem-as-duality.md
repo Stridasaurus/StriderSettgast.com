@@ -8,7 +8,7 @@ pdf: "/essays/stokes-theorem-as-duality.pdf"
 
 ## 1. Duality in three forms
 
-In vector calculus the fundamental theorem of calculus is recast as the FTC for line integrals, the divergence theorem, and the Kelvin–Stokes theorem (whose planar case is Green's theorem). In this paper I attempt to reunify them into a single case of duality using the language of category theory. The duality itself is a consequence of the categorical structure of the de Rham complex. My goal is to add context to this statement: the boundary operator is the transpose of the exterior derivative.
+In vector calculus the fundamental theorem of calculus is recast as the FTC for line integrals, the divergence theorem, and the Kelvin–Stokes theorem (whose planar case is Green's theorem). In this paper I attempt to reunify them into a single case of duality using the language of category theory. The duality itself is Stokes' theorem, and the categorical structure of the de Rham complex follows from it. My goal is to add context to this statement: the boundary operator is the transpose of the exterior derivative.
 
 ## 2. The categorical view of integration
 
@@ -40,7 +40,7 @@ Each $k$-simplex has $k+1$ faces $F_i$ of dimension $k-1$, one opposite each ver
 
 <a id="def-chain"></a>
 
-> **Definition 2.3** (Smooth chain; boundary). A *smooth singular $k$-simplex* in $M$ is a smooth map $\sigma\colon \Delta^k \to M$; a *$k$-chain* $c = \sum_i a_i\,\sigma_i \in C_k(M)$ is a formal $\mathbb{R}$-linear combination of these. For $\sigma$ a $(k+1)$-simplex, write $\sigma\!\restriction_{F_i}$ for $\sigma$ restricted to the $i$-th face and identified back with $\Delta^k$ (as above). The *boundary operator* $\partial \colon C_{k+1}(M) \to C_k(M)$ is
+> **Definition 2.3** (Smooth chain; boundary). A *smooth singular $k$-simplex* in $M$ is a smooth map $\sigma\colon \Delta^k \to M$; a *$k$-chain* $c = \sum_i a_i\,\sigma_i \in C_k(M)$ is a formal $\mathbb{R}$-linear combination of these. For $\sigma$ a $(k+1)$-simplex, write $\sigma\!\restriction_{F_i}$ for $\sigma$ restricted to the $i$-th face and identified back with $\Delta^k$ (the same relabeling, one dimension up). The *boundary operator* $\partial \colon C_{k+1}(M) \to C_k(M)$ is
 >
 > $$
 > \partial \sigma \;=\; \sum_{i=0}^{k+1} (-1)^i\, \sigma\!\restriction_{F_i}.
@@ -72,7 +72,7 @@ Bilinear in $(\omega,c)$; a pairing $\Omega^k(M) \times C_k(M) \to \mathbb{R}$ f
 >
 > This is the defining property of the matrix transpose in the pairings $\langle x,y\rangle = x^{\mathsf{T}}y$ on $\mathbb{R}^n$; we write $A = B^{\mathsf{T}}$ (equivalently $B = A^{\mathsf{T}}$). Note $A$ and $B$ point in opposite directions.
 
-$\partial$ lowers degree by $1$, $d$ raises it by $1$. Stokes' theorem [[2, Chs. 16, 18]](#ref-lee) (surface case: [[1, §4.6, Thm. 6.5]](#ref-oneill)):
+$\partial$ lowers degree by $1$, $d$ raises it by $1$. Stokes' theorem [[2, Ch. 16; for smooth chains, Ch. 18]](#ref-lee) (surface case: [[1, §4.6, Thm. 6.5]](#ref-oneill)):
 
 <a id="thm-stokes"></a>
 
@@ -102,7 +102,7 @@ $\partial$ lowers degree by $1$, $d$ raises it by $1$. Stokes' theorem [[2, Chs.
 
 ![Objects A, B, C, and D in a row, with arrows f, g, and h, the composite g after f bending from A to C, and the composite h after g bending from B to D.](./stokes-figures/fig3-associativity.svg)
 
-*Figure 3. Associativity: both routes $A\to D$ agree, $h\circ(g\circ f) = (h\circ g)\circ f$.*
+*Figure 3. Associativity: the two routes $A\to D$, through $g\circ f$ then $h$ or through $f$ then $h\circ g$, agree: $h\circ(g\circ f) = (h\circ g)\circ f$.*
 
 <a id="def-functor"></a>
 
@@ -142,7 +142,7 @@ $C_k(-)$ is a covariant functor $\mathbf{Man}\to\mathbf{Vect}$; $\Omega^k(-)$ is
 
 They are transposes: $\left\langle f^*\omega,\, c \right\rangle_M = \left\langle \omega,\, f_* c \right\rangle_N$, i.e. $f^* = (f_*)^{\mathsf{T}}$.
 
-Dualization is itself contravariant: $V \mapsto V^*$, $B \mapsto B^{\mathsf{T}}$ is a functor $\mathbf{Vect}^{\mathrm{op}} \to \mathbf{Vect}$ — taking transposes reverses every arrow. [Theorem 2.6](#thm-stokes) says the integration pairing exhibits $(\Omega^\bullet(M), d)$ as dual to $(C_\bullet(M), \partial)$: $d$ is $\partial$ read in the opposite category. That is why $d$ raises degree where $\partial$ lowers it, and why $f^* = (f_*)^{\mathsf{T}}$.
+Dualization is itself contravariant: $V \mapsto V^*$, $B \mapsto B^{\mathsf{T}}$ is a functor $\mathbf{Vect}^{\mathrm{op}} \to \mathbf{Vect}$ — taking transposes reverses every arrow. [Theorem 2.6](#thm-stokes) says $d$ is the transpose of $\partial$ with respect to the integration pairing: $d$ is $\partial$ read in the opposite category. This is not yet an exact duality. $\Omega^k(M)$ is not the whole dual space $C_k(M)^*$; [Lemma 3.2](#lem-sep) below shows only that $\omega \mapsto \left\langle \omega,\, \cdot \right\rangle$ embeds forms into it. The duality becomes exact after descent, on cohomology, by de Rham's theorem ([end of Section 3](#def-perfect)). That is why $d$ raises degree where $\partial$ lowers it, and why $f^* = (f_*)^{\mathsf{T}}$.
 
 ## 3. Nilpotency and its consequences
 
@@ -150,7 +150,7 @@ Dualization is itself contravariant: $V \mapsto V^*$, $B \mapsto B^{\mathsf{T}}$
 
 > **Proposition 3.1.** $\partial^2 = 0$.
 
-> **Proof sketch.** Each $(k-1)$-face of a simplex $\sigma$ is a face of exactly two $k$-faces of $\sigma$, and the alternating signs in $\partial$ assign the two occurrences opposite signs, so all terms of $\partial(\partial\sigma)$ cancel in pairs [[4, §2.1, Lem. 2.1]](#ref-hatcher), [[2, Ch. 18]](#ref-lee).
+> **Proof sketch.** Each $(k-1)$-face of a $(k+1)$-simplex $\sigma$ is a face of exactly two $k$-faces of $\sigma$, and the alternating signs in $\partial$ assign the two occurrences opposite signs, so all terms of $\partial(\partial\sigma)$ cancel in pairs [[4, §2.1, Lem. 2.1]](#ref-hatcher), [[2, Ch. 18]](#ref-lee).
 
 Transporting this across the pairing needs the pairing to separate forms:
 
@@ -158,7 +158,13 @@ Transporting this across the pairing needs the pairing to separate forms:
 
 > **Lemma 3.2** (Separation). If $\omega \in \Omega^k(M)$ satisfies $\left\langle \omega,\, c \right\rangle = 0$ for every smooth $k$-chain $c$, then $\omega = 0$.
 
-> **Proof sketch.** If $\omega_p(v_1,\dots,v_k) \ne 0$ at some $p$, work in a chart at $p$ and let $\sigma_\varepsilon$ be the affine $k$-simplex with vertices $p,\, p+\varepsilon v_1,\, \dots,\, p+\varepsilon v_k$. By continuity of $\omega$, $\left\langle \omega,\, \sigma_\varepsilon \right\rangle = \tfrac{\varepsilon^k}{k!}\,\omega_p(v_1,\dots,v_k) + o(\varepsilon^k) \ne 0$ for small $\varepsilon$.
+> **Proof sketch.** If $\omega_p(v_1,\dots,v_k) \ne 0$ at some $p$, work in a chart at $p$, identifying $p$ and the $v_i$ with their coordinates, and let $\sigma_\varepsilon(t) = p + \varepsilon\sum_i t_i v_i$ be the affine $k$-simplex with vertices $p,\, p+\varepsilon v_1,\, \dots,\, p+\varepsilon v_k$. Since $d\sigma_\varepsilon(e_i) = \varepsilon v_i$,
+>
+> $$
+> \sigma_\varepsilon^*\omega = \varepsilon^k\,\omega_{\sigma_\varepsilon(t)}(v_1,\dots,v_k)\,dt_1\wedge\dots\wedge dt_k,
+> $$
+>
+> and $\Delta^k$ has volume $1/k!$. By continuity of $\omega$, $\left\langle \omega,\, \sigma_\varepsilon \right\rangle = \tfrac{\varepsilon^k}{k!}\,\omega_p(v_1,\dots,v_k) + o(\varepsilon^k) \ne 0$ for small $\varepsilon$.
 
 <a id="thm-dsquared"></a>
 
@@ -176,9 +182,9 @@ Transporting this across the pairing needs the pairing to separate forms:
 
 > **Remark 3.4.** $\left\langle d^2\omega,\, c \right\rangle = 0$ for all $c$ says only that $d^2\omega$ integrates to zero. [Lemma 3.2](#lem-sep) — nondegeneracy of the pairing in the form slot, i.e. injectivity of $\omega \mapsto \left\langle \omega,\, \cdot \right\rangle$ — upgrades this to $d^2\omega = 0$. It is the only analytic step in the paper; it is what converts statements about the pairing into statements about forms and, after descent, about the topology of $M$.
 
-![Two horizontal complexes. The upper row is singular chains with boundary maps and a curved arrow labeled 0. The lower row is differential forms with exterior derivatives and a curved arrow labeled 0. The lower degrees run opposite to the upper degrees.](./stokes-figures/fig6-complexes.svg)
+![Two horizontal complexes. The upper row is singular chains C_{k+1}, C_k, C_{k-1} with boundary maps pointing right and a curved arrow labeled 0. The lower row is differential forms Omega^{k+1}, Omega^k, Omega^{k-1} in the same columns, with exterior derivatives pointing left and a curved arrow labeled 0.](./stokes-figures/fig6-complexes.svg)
 
-*Figure 6. The chain complex $(C_\bullet(M),\partial)$ and its transpose, the cochain complex $(\Omega^\bullet(M),d)$: $\partial^2=0$ and $d^2=0$.*
+*Figure 6. The chain complex $(C_\bullet(M),\partial)$ and its transpose, the cochain complex $(\Omega^\bullet(M),d)$, aligned so that each column pairs under $\left\langle \cdot,\, \cdot \right\rangle$. Each $d$ points opposite the $\partial$ above it; $\partial^2=0$ and $d^2=0$.*
 
 > **Remark 3.5.** The equality of mixed partials is the smooth shadow of the combinatorial fact that a face of a face is shared by two faces.
 
@@ -210,7 +216,7 @@ Take $V=\{\text{closed }k\text{-forms}\}$, $V_0=\{\text{exact}\}$, $W=\{k\text{-
 
 > **Definition 3.9** (Perfect pairing). A pairing $\left\langle \cdot,\, \cdot \right\rangle\colon V\times W\to\mathbb{R}$ is *perfect* if it matches $V$ with the functionals on $W$ completely: every linear functional on $W$ equals $\left\langle v,\, \cdot \right\rangle$ for exactly one $v\in V$.
 
-De Rham's theorem [[2, Ch. 18]](#ref-lee): the descended pairing is perfect, i.e. integration identifies $H^k_{\mathrm{dR}}(M)$ with the dual space $H_k(M)^*$.
+De Rham's theorem [[2, Ch. 18]](#ref-lee) identifies $H^k_{\mathrm{dR}}(M)$, by integration over smooth chains, with real singular cohomology; over $\mathbb{R}$, singular cohomology is the dual of singular homology (universal coefficients, [[4, §3.1]](#ref-hatcher)). Together: the descended pairing is perfect, i.e. integration identifies $H^k_{\mathrm{dR}}(M)$ with the dual space $H_k(M)^*$.
 
 ## 4. Topological effects
 
@@ -218,20 +224,33 @@ On $M = \mathbb{R}^2 \smallsetminus \{0\}$, the form $\omega_0 = (x\,dy - y\,dx)
 
 > **Definition 4.1** (Winding number). For a $1$-cycle $c$ in $M = \mathbb{R}^2 \smallsetminus \{0\}$, the *winding number* of $c$ about the origin is $w(c) := \frac{1}{2\pi}\left\langle \omega_0,\, c \right\rangle$.
 
-For the unit circle $\gamma(t) = (\cos t, \sin t)$: $\left\langle \omega_0,\, \gamma \right\rangle = \int_0^{2\pi} \bigl(\cos^2 t + \sin^2 t\bigr)\,dt = 2\pi \ne 0$.
+For the unit circle as a singular $1$-simplex on $\Delta^1=[0,1]$, $\gamma(t) = (\cos 2\pi t, \sin 2\pi t)$, the pullbacks are $\gamma^*dx = -2\pi\sin 2\pi t\,dt$ and $\gamma^*dy = 2\pi\cos 2\pi t\,dt$, so
+
+$$
+\gamma^*\omega_0 = \frac{\cos 2\pi t\cdot 2\pi\cos 2\pi t + \sin 2\pi t\cdot 2\pi\sin 2\pi t}{\cos^2 2\pi t + \sin^2 2\pi t}\,dt = 2\pi\,dt,
+\qquad
+\left\langle \omega_0,\, \gamma \right\rangle = \int_0^1 2\pi\,dt = 2\pi \ne 0.
+$$
+
 If $\omega_0$ were exact ($\omega_0\in V_0$), [Definition 3.8](#def-descent) would force $\left\langle \omega_0,\, \gamma \right\rangle=0$; if $\gamma$ were a boundary ($\gamma\in W_0$), likewise. Since $\left\langle \omega_0,\, \gamma \right\rangle=2\pi\ne 0$: $[\omega_0] \ne 0$ in $H^1_{\mathrm{dR}}(M)$ and $[\gamma] \ne 0$ in $H_1(M)$.
 
 <a id="def-homotopy"></a>
 
-> **Definition 4.2** (Smooth homotopy of loops). Smooth loops $c_0,c_1\colon S^1\to M$ are *homotopic* if there is a smooth $H\colon S^1\times[0,1]\to M$ with $H(\cdot,0)=c_0$, $H(\cdot,1)=c_1$. Cutting the cylinder $S^1\times[0,1]$ along a diagonal ([Figure 7](#fig-homotopy)) realizes $H$ as a signed sum of two singular $2$-simplices, a smooth $2$-chain with $\left\langle \omega,\, \partial H \right\rangle = \left\langle \omega,\, c_1 \right\rangle - \left\langle \omega,\, c_0 \right\rangle$ for every $\omega\in\Omega^1(M)$ — the $n=1$ case of the prism construction [[4, Thm. 2.10]](#ref-hatcher), smooth version in [[2, Ch. 18]](#ref-lee).
+> **Definition 4.2** (Smooth homotopy of loops). Smooth loops $c_0,c_1\colon S^1\to M$ are *homotopic* if there is a smooth $H\colon S^1\times[0,1]\to M$ with $H(\cdot,0)=c_0$, $H(\cdot,1)=c_1$. Cutting the cylinder $S^1\times[0,1]$ along a diagonal ([Figure 7](#fig-homotopy)) realizes $H$ as a signed sum of two singular $2$-simplices. Precompose $H$ with the quotient of the square onto the cylinder, and write $[a,b,c]$ for $H$ restricted to the triangle with those corners in that order, with $v_0,v_1$ on the bottom and $w_0,w_1$ on the top. Set $\sigma_1 = [v_0,v_1,w_1]$, $\sigma_2 = [v_0,w_0,w_1]$, and $H := \sigma_2 - \sigma_1$. Then
+>
+> $$
+> \partial\sigma_1 = [v_1,w_1] - [v_0,w_1] + c_0, \qquad \partial\sigma_2 = c_1 - [v_0,w_1] + [v_0,w_0].
+> $$
+>
+> The diagonal $[v_0,w_1]$ cancels in $\sigma_2-\sigma_1$, and the vertical edges $[v_0,w_0]$, $[v_1,w_1]$ are both the path $t\mapsto H(\ast,t)$ at the glued base point $\ast\in S^1$, so they cancel too. Hence $\partial H = c_1 - c_0$, and $\left\langle \omega,\, \partial H \right\rangle = \left\langle \omega,\, c_1 \right\rangle - \left\langle \omega,\, c_0 \right\rangle$ for every $\omega\in\Omega^1(M)$ — the $n=1$ case of the prism construction [[4, Thm. 2.10]](#ref-hatcher), smooth version in [[2, Ch. 18]](#ref-lee).
 
 <a id="fig-homotopy"></a>
 
-![A square model of a cylinder. The bottom edge c0 and the top edge c1 both point right. The left and right edges are labeled glue and point up. A diagonal cuts the square into triangles sigma1 and sigma2.](./stokes-figures/fig7-homotopy.svg)
+![A square model of a cylinder with corners v0 and v1 on the bottom and w0 and w1 on the top. The bottom edge c0 and the top edge c1 both point right. The left and right edges are labeled glue and point up. A diagonal from v0 to w1 cuts the square into triangles sigma1, below right, and sigma2, above left.](./stokes-figures/fig7-homotopy.svg)
 
-*Figure 7. $S^1\times[0,1]$ as a square with glued sides, cut into $\sigma_1,\sigma_2$. In $\partial H$ the diagonal cancels and each glued edge pairs against its reversal; top minus bottom survives ([Definition 4.2](#def-homotopy)).*
+*Figure 7. $S^1\times[0,1]$ as a square with its vertical sides glued, cut along the diagonal into $\sigma_1 = [v_0,v_1,w_1]$ and $\sigma_2 = [v_0,w_0,w_1]$, with $H = \sigma_2 - \sigma_1$. The arrows show the loops $c_0$, $c_1$ and the glued edge, not the orientation of $\partial H$. In $\partial H$ the diagonal cancels, the two copies of the glued edge cancel, and top minus bottom survives: $\partial H = c_1 - c_0$ ([Definition 4.2](#def-homotopy)).*
 
-$\left\langle \omega_0,\, c_1 \right\rangle - \left\langle \omega_0,\, c_0 \right\rangle = \left\langle \omega_0,\, \partial H \right\rangle = \left\langle d\omega_0,\, H \right\rangle = 0$ ([Theorem 2.6](#thm-stokes), $d\omega_0=0$), so $w(c_0)=w(c_1)$. $w\in\mathbb{Z}$ by patching local branches of $\theta$ along the loop.
+$\left\langle \omega_0,\, c_1 \right\rangle - \left\langle \omega_0,\, c_0 \right\rangle = \left\langle \omega_0,\, \partial H \right\rangle = \left\langle d\omega_0,\, H \right\rangle = 0$ ([Theorem 2.6](#thm-stokes), $d\omega_0=0$), so $w(c_0)=w(c_1)$. For a loop $c\colon[0,1]\to M$ with $c(0)=c(1)$, patching local branches of $\theta$ along $c$ gives a continuous angle $\theta(t)$ with $c^*\omega_0 = \theta'(t)\,dt$, so $\left\langle \omega_0,\, c \right\rangle = \theta(1)-\theta(0) \in 2\pi\mathbb{Z}$ and $w(c)\in\mathbb{Z}$. (For a real $1$-cycle such as $\tfrac12\gamma$, $w$ need not be an integer.)
 
 <a id="rem-homotopy"></a>
 
