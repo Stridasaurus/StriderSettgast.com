@@ -1,6 +1,6 @@
 ---
 title: "Magnetic Source Identification"
-description: "MTH 5320 course project. A multi-task feedforward network estimates the 3D position and pole type (monopole or dipole) of a simulated ionospheric source from a 29-station magnetometer array. The report finds that the aggregate position error hides two regimes: monopoles localize to about 720 km and improve with more data, while dipoles stay near the geocentric-radius scale (about 8,300 km) in every experiment. The report attributes that dipole floor to moment ambiguity in the inverse problem, not to model capacity."
+description: "MTH 5320, Project 1. A multi-task network estimates the position and pole type of a simulated ionospheric source from a 29-station magnetometer array. The report finds that monopoles localize to about 720 km, while dipoles remain near 8,300 km in every experiment, which it attributes to moment ambiguity rather than model capacity."
 status: completed
 anchor: magnetic-source-identification
 links:
